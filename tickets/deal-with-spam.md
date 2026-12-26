@@ -24,6 +24,6 @@ Look through **Spam** now and then, as a real question can end up there.
 
 ## Empty the spam list
 
-Open **Spam** and select **Delete all**. This can't be undone.
+Owners and admins can open **Spam** and select **Delete all**. This can't be undone.
 
 If you don't see **Spam** in the sidebar, there isn't any.

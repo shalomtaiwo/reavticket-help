@@ -8,7 +8,7 @@ Close, assign or tag a group of tickets in one go, for example after an outage t
    - **Assign** gives them all to one person.
    - **Status** sets them to **Open**, **Waiting**, **Resolved** or **Closed**.
    - **Tag** adds one or more tags. Separate them with commas.
-   - **Delete** removes them.
+   - **Delete** removes them. Only owners and admins see this.
 
 Select **Clear** to stop without changing anything. You can change up to 200 tickets at a time.
 

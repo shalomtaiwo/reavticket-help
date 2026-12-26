@@ -32,4 +32,4 @@ ReavTicket raises the priority of open tickets when a customer has waited too lo
 
 It never lowers a priority. You can do that yourself.
 
-Owners and admins can change these times in **Settings → Ticket Settings**, under **High priority threshold** and **Critical priority threshold**. To stop it, turn off **Enable priorities**.
+Owners and admins can change these times in **Settings → Ticket Settings**, under **High priority threshold** and **Urgent priority threshold**. To stop it, turn off **Enable priorities**.

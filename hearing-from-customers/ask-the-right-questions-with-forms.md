@@ -14,7 +14,7 @@ Your own fields are on the Starter plan and above. Starter has 1 form, Pro has 1
 4. Drag fields to change their order. The subject always comes first and the message last.
 5. Check the **Preview**, then select **Save form**.
 
-You can also change what the subject and message are called. In the website chat there's no subject: the first words of the message are used.
+You can also change what the subject and message are called.
 
 <Tip>
 Only ask for what you really need. Every extra question makes it more likely that someone gives up.

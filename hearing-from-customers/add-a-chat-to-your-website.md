@@ -18,7 +18,7 @@ If someone else looks after your website, send them the code.
 
 ## What visitors see
 
-1. They open the chat, enter their name and email, and write a message.
+1. They open the chat, enter their name and email, and write a subject and a message.
 2. Your reply appears in the chat, and goes to them by email in case they've left.
 3. When they come back in the same browser, their chats are still there.
 

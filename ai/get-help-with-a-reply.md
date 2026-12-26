@@ -14,9 +14,7 @@ AI is on the Pro and Business plans. It uses [AI credits](understand-ai-credits.
 
 The draft is in the customer's language. If a detail is missing, AI leaves a gap in square brackets, such as `[order number]`. Fill those in before you send.
 
-<Warning>
-A draft replaces what's already in the reply box. Copy anything you want to keep first.
-</Warning>
+If you've already written something, we ask before the draft replaces it.
 
 ## Answer from your help docs
 
