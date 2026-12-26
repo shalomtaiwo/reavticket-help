@@ -53,6 +53,45 @@
           "ai/let-ai-answer-customers",
           "ai/understand-ai-credits"
         ]
+      },
+      {
+        "group": "Customers and reports",
+        "pages": [
+          "customers-and-reports/keep-track-of-your-customers",
+          "customers-and-reports/ask-customers-how-you-did",
+          "customers-and-reports/see-how-your-team-is-doing",
+          "customers-and-reports/share-passwords-safely",
+          "customers-and-reports/ask-for-a-screen-recording"
+        ]
+      },
+      {
+        "group": "Connections",
+        "pages": [
+          "connections/link-tickets-to-your-docs-and-roadmap",
+          "connections/get-alerts-in-slack",
+          "connections/see-payments-from-stripe",
+          "connections/create-clickup-tasks",
+          "connections/show-your-own-customer-data",
+          "connections/use-zapier-and-the-api"
+        ]
+      },
+      {
+        "group": "Account and billing",
+        "pages": [
+          "account-and-billing/choose-or-change-your-plan",
+          "account-and-billing/manage-your-profile",
+          "account-and-billing/check-the-audit-log",
+          "account-and-billing/delete-your-workspace"
+        ]
+      },
+      {
+        "group": "Fixing problems",
+        "pages": [
+          "fixing-problems/a-customer-didnt-get-an-email",
+          "fixing-problems/someone-cant-sign-in",
+          "fixing-problems/i-cant-find-a-ticket",
+          "fixing-problems/ai-isnt-doing-anything"
+        ]
       }
     ]
   }
