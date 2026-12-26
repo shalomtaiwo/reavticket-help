@@ -4,7 +4,7 @@ The articles for ReavTicket's help site, made with ReavPages. One folder per sec
 
 ## How it gets on the site
 
-Import this folder in ReavPages (**Docs → Import docs**). `docs.json` lists the sections and the order of the articles, so add new articles there too. This README isn't published.
+Import a zip of this folder in ReavPages (**Docs → Import docs → Zip file**). `docs.json` lists the sections and the order of the articles, so add new articles there too. This README isn't published.
 
 ## Writing an article
 
