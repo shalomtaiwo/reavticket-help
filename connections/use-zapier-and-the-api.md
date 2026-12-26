@@ -22,7 +22,7 @@ In Zapier, choose **ReavTicket** and paste your key. A Zap can start when, for e
 
 ## Use the API
 
-Developers can read and change tickets, messages and contacts, and get told when something happens. The guide is at **app.reavticket.com/developers**.
+Developers can read and change tickets, messages and contacts, and get told when something happens. See [Start with the API](../for-developers/start-with-the-api.md).
 
 ## Stop a key
 

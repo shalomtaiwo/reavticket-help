@@ -6,6 +6,8 @@ The articles for ReavTicket's help site, made with ReavPages. One folder per sec
 
 Import a zip of this folder in ReavPages (**Docs → Import docs → Zip file**). `docs.json` lists the sections and the order of the articles, so add new articles there too. This README isn't published.
 
+The API reference is `openapi.yaml`. It's added on its own, in ReavPages under **Docs → API reference**. When the API changes, change this file and upload it there again.
+
 ## Writing an article
 
 - Start with one `# Title`. It becomes the page's title.

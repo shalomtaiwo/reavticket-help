@@ -72,7 +72,16 @@
           "connections/see-payments-from-stripe",
           "connections/create-clickup-tasks",
           "connections/show-your-own-customer-data",
-          "connections/use-zapier-and-the-api"
+          "connections/use-zapier-and-the-api",
+          "connections/connect-a-tool-of-your-own"
+        ]
+      },
+      {
+        "group": "For developers",
+        "pages": [
+          "for-developers/start-with-the-api",
+          "for-developers/get-told-when-something-happens",
+          "for-developers/open-tickets-from-your-own-tool"
         ]
       },
       {

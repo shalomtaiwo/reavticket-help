@@ -1,0 +1,487 @@
+openapi: 3.0.3
+info:
+  title: ReavTicket API
+  version: "1"
+  description: Read and change tickets, messages and contacts from your own code.
+servers:
+  - url: https://api.reavticket.com/api/v1
+security:
+  - apiKey: []
+tags:
+  - name: Account
+    description: The workspace your key belongs to, and the people in it.
+  - name: Tickets
+    description: Find, open and change tickets, and reply to them.
+  - name: Contacts
+    description: Your customers.
+  - name: Webhooks
+    description: Get told when something happens, instead of asking again and again.
+paths:
+  /me:
+    get:
+      tags: [Account]
+      summary: Check your key
+      description: The workspace and key you are using. A good first request.
+      responses:
+        "200":
+          description: Your workspace, key and the admin it acts as.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      workspace:
+                        type: object
+                        properties:
+                          id: { type: string, example: 01jf2a7b3c4d5e6f7g8h9j0k1m }
+                          name: { type: string, example: Acme }
+                          subdomain: { type: string, example: acme }
+                      key:
+                        type: object
+                        properties:
+                          id: { type: string, example: 01jf2b7b3c4d5e6f7g8h9j0k1m }
+                          name: { type: string, example: Reporting }
+                      acting_as: { $ref: "#/components/schemas/Agent" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "402": { $ref: "#/components/responses/PlanNeeded" }
+  /agents:
+    get:
+      tags: [Account]
+      summary: List agents
+      description: Everyone in the workspace, with their role. Use their ids to assign tickets.
+      responses:
+        "200":
+          description: The agents, by name.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      allOf:
+                        - $ref: "#/components/schemas/Agent"
+                        - type: object
+                          properties:
+                            role: { type: string, enum: [owner, admin, agent], example: agent }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /tickets:
+    get:
+      tags: [Tickets]
+      summary: List tickets
+      description: Newest first. Spam and merged tickets are left out.
+      parameters:
+        - { name: status, in: query, description: "One or more of open, pending, snoozed, resolved and closed, separated by commas.", schema: { type: string }, example: open }
+        - { name: priority, in: query, schema: { $ref: "#/components/schemas/Priority" } }
+        - { name: assigned_to, in: query, description: "An agent's id, or none for unassigned tickets.", schema: { type: string } }
+        - { name: customer_email, in: query, schema: { type: string, format: email } }
+        - { name: tag, in: query, description: "Only tickets with this tag.", schema: { type: string } }
+        - { name: created_since, in: query, description: "Only tickets created since then.", schema: { type: string, format: date-time } }
+        - { name: updated_since, in: query, description: "Only tickets changed since then.", schema: { type: string, format: date-time } }
+        - { name: sort, in: query, description: "Newest first by either one.", schema: { type: string, enum: [created, updated], default: created } }
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PerPage" }
+      responses:
+        "200":
+          description: A page of tickets.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/Ticket" } }
+                  meta: { $ref: "#/components/schemas/Meta" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "422": { $ref: "#/components/responses/Invalid" }
+    post:
+      tags: [Tickets]
+      summary: Open a ticket
+      description: >-
+        With a customer_email, it is treated as if the customer had written in: your automations, automatic assignment, AI checks and alerts run.
+        Without one, it is logged by the admin who made the key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [subject, message]
+              properties:
+                subject: { type: string, maxLength: 255, example: Order missing }
+                message: { type: string, maxLength: 100000, description: "Plain text (line breaks are kept) or HTML.", example: "Where is my order?" }
+                customer_email: { type: string, format: email, description: "Who the ticket is from. A new email address becomes a contact.", example: kim@example.com }
+                customer_name: { type: string, maxLength: 255, example: Kim }
+                priority: { allOf: [{ $ref: "#/components/schemas/Priority" }], description: "Without it, your workspace's default is used.", example: high }
+                assigned_to: { type: string, description: "An agent's id. They get an alert." }
+                tags: { type: array, maxItems: 20, items: { type: string, maxLength: 50 }, example: [shop] }
+            example:
+              subject: Order missing
+              message: Where is my order?
+              customer_email: kim@example.com
+              customer_name: Kim
+              tags: [shop]
+      responses:
+        "201": { $ref: "#/components/responses/Ticket" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "422": { $ref: "#/components/responses/Invalid" }
+  /tickets/{id}:
+    parameters:
+      - { name: id, in: path, required: true, description: "The ticket's id.", schema: { type: string } }
+    get:
+      tags: [Tickets]
+      summary: Get a ticket
+      description: One ticket with its messages. Internal notes are included, with internal set to true.
+      responses:
+        "200":
+          description: The ticket and its messages, oldest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    allOf:
+                      - $ref: "#/components/schemas/Ticket"
+                      - type: object
+                        properties:
+                          messages: { type: array, items: { $ref: "#/components/schemas/Message" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    patch:
+      tags: [Tickets]
+      summary: Change a ticket
+      description: Send only what changes. Resolving or closing a ticket emails the customer, as it does in the app.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string, enum: [open, pending, snoozed, resolved, closed] }
+                priority: { $ref: "#/components/schemas/Priority" }
+                assigned_to: { type: string, nullable: true, description: "An agent's id, or null to unassign." }
+                subject: { type: string, maxLength: 255 }
+                tags: { type: array, maxItems: 20, description: "Replaces all tags.", items: { type: string, maxLength: 50 } }
+                add_tags: { type: array, maxItems: 20, description: "Adds tags and keeps the others.", items: { type: string, maxLength: 50 } }
+            example:
+              status: resolved
+              add_tags: [refunded]
+      responses:
+        "200": { $ref: "#/components/responses/Ticket" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "422": { $ref: "#/components/responses/Invalid" }
+  /tickets/{id}/messages:
+    parameters:
+      - { name: id, in: path, required: true, description: "The ticket's id.", schema: { type: string } }
+    get:
+      tags: [Tickets]
+      summary: List a ticket's messages
+      description: Oldest first. Scheduled replies that haven't gone out yet are left out.
+      parameters:
+        - { name: include_internal, in: query, description: "Use 0 to leave internal notes out.", schema: { type: integer, enum: [1, 0], default: 1 } }
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PerPage" }
+      responses:
+        "200":
+          description: A page of messages.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/Message" } }
+                  meta: { $ref: "#/components/schemas/Meta" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    post:
+      tags: [Tickets]
+      summary: Reply or add a note
+      description: Emails your reply to the customer, or adds an internal note that only your team sees. A reply to an open ticket moves it to pending.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [body]
+              properties:
+                body: { type: string, maxLength: 100000, description: "Plain text or HTML.", example: "It is on its way." }
+                internal: { type: boolean, default: false, description: "Use true for an internal note." }
+                author_id: { type: string, description: "The agent it's from. Without it, the admin who made the key." }
+            example:
+              body: It is on its way.
+              internal: false
+      responses:
+        "201":
+          description: The new message.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    allOf:
+                      - $ref: "#/components/schemas/Message"
+              example:
+                data:
+                  id: 01jf3kb1q9x7v5n4m3b2a1z0y9
+                  ticket_id: 01jf3k8c2q9x7v5n4m3b2a1z0y
+                  body_html: <p>It is on its way.</p>
+                  body_text: It is on its way.
+                  internal: false
+                  author_type: agent
+                  author_name: Sam
+                  author_id: 01jf2c7b3c4d5e6f7g8h9j0k1m
+                  ai_generated: false
+                  created_at: "2026-12-17T09:42:00+00:00"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "422": { $ref: "#/components/responses/Invalid" }
+  /contacts:
+    get:
+      tags: [Contacts]
+      summary: List contacts
+      description: Your customers, newest first.
+      parameters:
+        - { name: email, in: query, description: "The exact email address.", schema: { type: string, format: email } }
+        - { name: search, in: query, description: "Part of a name, email address or company.", schema: { type: string } }
+        - { name: created_since, in: query, description: "Only contacts added since then.", schema: { type: string, format: date-time } }
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PerPage" }
+      responses:
+        "200":
+          description: A page of contacts.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/Contact" } }
+                  meta: { $ref: "#/components/schemas/Meta" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    post:
+      tags: [Contacts]
+      summary: Add a contact
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "#/components/schemas/ContactInput"
+                - type: object
+                  required: [email]
+      responses:
+        "201": { $ref: "#/components/responses/Contact" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "422": { $ref: "#/components/responses/Invalid" }
+  /contacts/{id}:
+    parameters:
+      - { name: id, in: path, required: true, description: "The contact's id.", schema: { type: string } }
+    get:
+      tags: [Contacts]
+      summary: Get a contact
+      responses:
+        "200": { $ref: "#/components/responses/Contact" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    patch:
+      tags: [Contacts]
+      summary: Change a contact
+      description: Send only what changes.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ContactInput" }
+            example: { company: Lee Co }
+      responses:
+        "200": { $ref: "#/components/responses/Contact" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "422": { $ref: "#/components/responses/Invalid" }
+  /webhooks:
+    get:
+      tags: [Webhooks]
+      summary: List webhooks
+      description: The webhooks made with this key.
+      responses:
+        "200":
+          description: The webhooks.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/Webhook" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    post:
+      tags: [Webhooks]
+      summary: Add a webhook
+      description: Sends one kind of event to an address of yours. A key can have up to 100.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [url, event]
+              properties:
+                url: { type: string, maxLength: 2000, description: "A public address that starts with https://.", example: "https://example.com/reavticket" }
+                event: { $ref: "#/components/schemas/Event" }
+      responses:
+        "201":
+          description: The new webhook.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/Webhook" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "422": { $ref: "#/components/responses/Invalid" }
+  /webhooks/{id}:
+    delete:
+      tags: [Webhooks]
+      summary: Delete a webhook
+      description: Deleting a key deletes its webhooks too.
+      parameters:
+        - { name: id, in: path, required: true, description: "The webhook's id.", schema: { type: string } }
+      responses:
+        "204": { description: "Deleted." }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+components:
+  securitySchemes:
+    apiKey:
+      type: http
+      scheme: bearer
+      description: An API key from Settings → Integrations → API & Zapier. It starts with rt_.
+  parameters:
+    Page: { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+    PerPage: { name: per_page, in: query, description: "How many on each page.", schema: { type: integer, minimum: 1, maximum: 100, default: 25 } }
+  responses:
+    Ticket:
+      description: The ticket.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data: { $ref: "#/components/schemas/Ticket" }
+    Contact:
+      description: The contact.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data: { $ref: "#/components/schemas/Contact" }
+    Unauthorized:
+      description: The key is missing, wrong or deleted.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example: { message: 'Missing or invalid API key. Send it as "Authorization: Bearer rt_...".' }
+    PlanNeeded:
+      description: The workspace's plan doesn't include the API.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example: { message: "The API is available on the Pro plan and up." }
+    NotFound:
+      description: Nothing with that id in your workspace.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example: { message: "No ticket with that id in this workspace." }
+    Invalid:
+      description: Something in the request isn't valid.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example: { message: "The subject field is required.", errors: { subject: ["The subject field is required."] } }
+  schemas:
+    Priority: { type: string, enum: [low, medium, high, urgent] }
+    Event:
+      type: string
+      enum: [ticket.created, ticket.updated, ticket.status_changed, ticket.assigned, ticket.replied, ticket.customer_replied, ticket.resolved, ticket.closed, contact.created]
+    Agent:
+      type: object
+      properties:
+        id: { type: string, example: 01jf2c7b3c4d5e6f7g8h9j0k1m }
+        name: { type: string, example: Sam }
+        email: { type: string, format: email, example: sam@example.com }
+    Ticket:
+      type: object
+      properties:
+        id: { type: string, example: 01jf3k8c2q9x7v5n4m3b2a1z0y }
+        subject: { type: string, example: Order missing }
+        status: { type: string, enum: [open, pending, snoozed, resolved, closed], example: open }
+        priority: { allOf: [{ $ref: "#/components/schemas/Priority" }], example: high }
+        channel: { type: string, description: "Where it came from, such as email, web or api.", example: api }
+        tags: { type: array, items: { type: string }, example: [shop] }
+        customer_email: { type: string, nullable: true, example: kim@example.com }
+        customer_name: { type: string, nullable: true, example: Kim }
+        assigned_to: { type: string, nullable: true, description: "The agent's id.", example: 01jf2c7b3c4d5e6f7g8h9j0k1m }
+        assignee: { allOf: [{ $ref: "#/components/schemas/Agent" }], nullable: true, description: "Null when nobody is assigned." }
+        team_inbox_id: { type: string, nullable: true, example: 01jf2d7b3c4d5e6f7g8h9j0k1m }
+        url: { type: string, description: "The ticket in ReavTicket.", example: "https://app.reavticket.com/ticket/01jf3k8c2q9x7v5n4m3b2a1z0y" }
+        created_at: { type: string, format: date-time, example: "2026-12-17T09:30:00+00:00" }
+        updated_at: { type: string, format: date-time, example: "2026-12-17T09:30:00+00:00" }
+        first_response_at: { type: string, format: date-time, nullable: true, example: "2026-12-17T09:42:00+00:00" }
+        resolved_at: { type: string, format: date-time, nullable: true, example: "2026-12-17T10:05:00+00:00" }
+    Message:
+      type: object
+      properties:
+        id: { type: string, example: 01jf3k9d2q9x7v5n4m3b2a1z0y }
+        ticket_id: { type: string, example: 01jf3k8c2q9x7v5n4m3b2a1z0y }
+        body_html: { type: string, example: "<p>Where is my order?</p>" }
+        body_text: { type: string, example: "Where is my order?" }
+        internal: { type: boolean, description: "True for a note only your team sees.", example: false }
+        author_type: { type: string, description: "Who wrote it.", example: customer }
+        author_name: { type: string, example: Kim }
+        author_id: { type: string, nullable: true, description: "The agent's id. Null for customers.", example: null }
+        ai_generated: { type: boolean, example: false }
+        created_at: { type: string, format: date-time, example: "2026-12-17T09:30:00+00:00" }
+    Contact:
+      type: object
+      properties:
+        id: { type: string, example: 01jf4k8c2q9x7v5n4m3b2a1z0y }
+        email: { type: string, format: email, example: lee@example.com }
+        name: { type: string, nullable: true, example: Lee }
+        phone: { type: string, nullable: true, example: null }
+        company: { type: string, nullable: true, example: Lee Co }
+        created_at: { type: string, format: date-time, example: "2026-12-17T09:30:00+00:00" }
+        updated_at: { type: string, format: date-time, example: "2026-12-17T09:30:00+00:00" }
+    ContactInput:
+      type: object
+      properties:
+        email: { type: string, format: email, maxLength: 255, description: "No other contact can have it.", example: lee@example.com }
+        name: { type: string, maxLength: 255, example: Lee }
+        phone: { type: string, maxLength: 50, example: "+1 555 0100" }
+        company: { type: string, maxLength: 255, example: Lee Co }
+    Webhook:
+      type: object
+      properties:
+        id: { type: string, example: 01jf5k8c2q9x7v5n4m3b2a1z0y }
+        event: { $ref: "#/components/schemas/Event" }
+        url: { type: string, example: "https://example.com/reavticket" }
+        created_at: { type: string, format: date-time, example: "2026-12-17T09:30:00+00:00" }
+    Meta:
+      type: object
+      properties:
+        page: { type: integer, example: 1 }
+        per_page: { type: integer, example: 25 }
+        total: { type: integer, example: 42 }
+        has_more: { type: boolean, example: true }
+    Error:
+      type: object
+      properties:
+        message: { type: string }
+        errors: { type: object, description: "What is wrong with each field. Only when fields are not valid." }

@@ -16,7 +16,7 @@ Start free, and move up when your team grows or you want AI. Owners and admins c
 | AI credits for each agent, monthly | – | – | 300 | 1,000 |
 | Your logo and colour | – | – | Yes | Yes |
 | Slack, Stripe, ClickUp and the API | – | – | Yes | Yes |
-| Custom Data, screen recordings, audit log | – | – | – | Yes |
+| Custom Data, custom integrations, screen recordings, audit log | – | – | – | Yes |
 
 Prices are on [reavticket.com/pricing](https://reavticket.com/pricing). You pay for each agent.
 
