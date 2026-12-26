@@ -22,5 +22,5 @@ Select one or more tickets in **All Tickets**, choose **Tag** and type any tag. 
 
 ## Tag tickets without lifting a finger
 
-- **Request forms** and **chat widgets** can add tags to every ticket they bring in, on the Starter plan and above.
+- **Request forms** and **chat widgets** can add tags to every ticket they bring in, on the Starter plan and above. See [Ask the right questions with request forms](../hearing-from-customers/ask-the-right-questions-with-forms.md).
 - **Automations** can add tags based on what the customer wrote. See [Automate repeated work](../working-faster/automate-repeated-work.md).

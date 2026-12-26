@@ -33,6 +33,26 @@
           "working-faster/send-a-reply-later",
           "working-faster/set-your-hours-and-reply-targets"
         ]
+      },
+      {
+        "group": "Hearing from customers",
+        "pages": [
+          "hearing-from-customers/set-up-your-portal",
+          "hearing-from-customers/ask-the-right-questions-with-forms",
+          "hearing-from-customers/add-a-chat-to-your-website",
+          "hearing-from-customers/make-a-chat-widget-for-each-product",
+          "hearing-from-customers/turn-emails-into-tickets",
+          "hearing-from-customers/change-the-emails-customers-get"
+        ]
+      },
+      {
+        "group": "AI",
+        "pages": [
+          "ai/sort-new-tickets-with-ai",
+          "ai/get-help-with-a-reply",
+          "ai/let-ai-answer-customers",
+          "ai/understand-ai-credits"
+        ]
       }
     ]
   }

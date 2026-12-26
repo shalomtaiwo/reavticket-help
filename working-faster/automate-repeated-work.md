@@ -37,20 +37,7 @@ Select **Add condition** for more. Choose **AND** if all of them must be true, o
 - Move it to a team inbox
 - Set its category, priority or status
 - Add tags
-- Answer with AI, on the Pro and Business plans
-
-## Let AI answer
-
-Turn on **Reply with AI** in a rule, then choose what it does:
-
-- **Draft for review:** AI writes an answer that only your team sees, and someone sends it.
-- **Send automatically:** AI answers the customer when it's confident enough. You choose how confident.
-
-If AI is unsure, or the customer asks for a person, the ticket gets the tag `needs-human`, and goes to the person you choose under **Hand off to**.
-
-<Tip>
-Start with **Draft for review**. Read the drafts for a week or two before you let AI send anything by itself.
-</Tip>
+- Answer with AI, on the Pro and Business plans. See [Let AI answer customers](../ai/let-ai-answer-customers.md).
 
 ## Pause or delete a rule
 

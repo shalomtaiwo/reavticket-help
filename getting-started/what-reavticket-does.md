@@ -6,6 +6,7 @@ ReavTicket brings your customers' questions into one inbox, where your team answ
 
 - **Your portal:** a page of your own where customers send requests and follow them.
 - **Your website:** a chat bubble you add with one line of code.
+- **Email:** forward your support address, and each email becomes a ticket.
 - **Your team:** anyone on the team can open a ticket for a customer, for example after a phone call.
 
 ## How a ticket works
@@ -30,7 +31,7 @@ Your team can also leave each other internal notes on a ticket. Customers never 
 | **Resolved** | You think it's solved. |
 | **Closed** | It's finished. |
 
-A customer's reply opens a snoozed, resolved or closed ticket again, so you don't miss it.
+A customer's reply opens a snoozed or resolved ticket again, so you don't miss it. The same goes for a ticket closed in the last 24 hours.
 
 ## Two addresses to know
 

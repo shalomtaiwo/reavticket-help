@@ -15,7 +15,8 @@ Status says whose turn it is. Priority says how soon a ticket needs an answer. Y
 Some changes happen by themselves:
 
 - When you reply to an **Open** ticket, it moves to **Waiting**.
-- When a customer replies to a **Snoozed**, **Resolved** or **Closed** ticket, it goes back to **Open**.
+- When a customer replies to a **Snoozed** or **Resolved** ticket, it goes back to **Open**.
+- A **Closed** ticket also opens again when the customer replies. On your portal and in the website chat, they can do that for 24 hours. By email, they can reply at any time.
 - When a customer replies to a **Waiting** ticket, it goes back to **Open**, unless an admin turned off **Auto-move on user reply** in **Settings → Ticket Settings**.
 
 ## Priority
