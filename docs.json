@@ -10,6 +10,29 @@
           "getting-started/invite-your-team",
           "getting-started/answer-your-first-ticket"
         ]
+      },
+      {
+        "group": "Tickets",
+        "pages": [
+          "tickets/find-your-way-around-the-inbox",
+          "tickets/reply-and-leave-notes",
+          "tickets/set-status-and-priority",
+          "tickets/sort-tickets-with-tags",
+          "tickets/snooze-a-ticket",
+          "tickets/merge-tickets",
+          "tickets/change-several-tickets-at-once",
+          "tickets/deal-with-spam"
+        ]
+      },
+      {
+        "group": "Working faster",
+        "pages": [
+          "working-faster/save-replies-you-use-often",
+          "working-faster/automate-repeated-work",
+          "working-faster/split-work-into-team-inboxes",
+          "working-faster/send-a-reply-later",
+          "working-faster/set-your-hours-and-reply-targets"
+        ]
       }
     ]
   }

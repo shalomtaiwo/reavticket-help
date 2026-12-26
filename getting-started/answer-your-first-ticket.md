@@ -44,4 +44,5 @@ Use this when someone calls you or asks in person.
 
 ## What next
 
-Bring in your colleagues: see [Invite your team](invite-your-team.md).
+- Bring in your colleagues: [Invite your team](invite-your-team.md).
+- Learn where everything is: [Find your way around the inbox](../tickets/find-your-way-around-the-inbox.md).
