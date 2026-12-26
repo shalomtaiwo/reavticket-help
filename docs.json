@@ -1,0 +1,16 @@
+{
+  "name": "ReavTicket help",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Getting started",
+        "pages": [
+          "getting-started/what-reavticket-does",
+          "getting-started/create-your-workspace",
+          "getting-started/invite-your-team",
+          "getting-started/answer-your-first-ticket"
+        ]
+      }
+    ]
+  }
+}
