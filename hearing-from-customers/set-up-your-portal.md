@@ -33,6 +33,6 @@ Turn it off to let people send a request with just their name and email. They st
 
 Switch off **Enable portal** and select **Save changes**. Customers can't send or read requests there until you turn it back on.
 
-<Note>
-Using your own address, such as support.yourcompany.com, isn't available yet. It's planned for the Business plan.
-</Note>
+## Use your own address
+
+On the Business plan, your portal can be at an address you own, such as `support.yourcompany.com`. See [Use your own domain](use-your-own-domain.md).
