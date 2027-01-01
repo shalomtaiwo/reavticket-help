@@ -18,7 +18,7 @@ Start free, and move up when your team grows or you want AI. Owners and admins c
 | Slack, Stripe, ClickUp and the API | – | – | Yes | Yes |
 | Custom Data, custom integrations, screen recordings, audit log | – | – | – | Yes |
 
-Prices are on [reavticket.com/pricing](https://reavticket.com/pricing). You pay for each agent.
+Prices are on [reavticket.com/pricing](https://reavticket.com/pricing). You pay for each agent. Someone who is only in the team space doesn't count as one. See [Invite your team](../getting-started/invite-your-team.md).
 
 ## Move to a bigger plan
 
@@ -36,7 +36,7 @@ Nothing is deleted. Things over the new plan's limits may stop working until you
 
 ## Add or remove agents
 
-Your bill follows the number of people in your workspace. When someone joins or leaves, it changes by itself, and you pay only for the part of the period that's left.
+Your bill follows the number of agents in your workspace, and of people in the team space if you pay for it. When someone joins or leaves, it changes by itself, and you pay only for the part of the period that's left.
 
 ## Change your card or see invoices
 
