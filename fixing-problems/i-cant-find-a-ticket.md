@@ -9,6 +9,7 @@ If that doesn't find it, look here:
 - **It's closed.** Open **Closed** in the sidebar.
 - **It's in Spam.** Open **Spam** in the sidebar and select **Not spam**.
 - **It was merged.** Its messages are in another ticket from the same customer.
+- **It came from another system.** Search for the number it had there.
 - **A filter is on.** In **All Tickets**, clear the search, status and priority.
 
 ## If the customer says they wrote to you

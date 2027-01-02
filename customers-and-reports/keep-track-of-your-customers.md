@@ -14,7 +14,9 @@ You see their details, their tickets, their survey answers and their messages. F
 - **Add:** select **Add contact** and enter their email. The name, phone, company and notes are optional.
 - **Change:** open the contact and edit their details. Notes are only for your team.
 
-You don't need to add people yourself. Contacts are made when a new customer writes to you.
+You don't need to add people yourself. Contacts are made when a new customer writes to you. To bring the customers you have now, see [Bring your tickets from another system](../getting-started/bring-your-tickets-from-another-system.md).
+
+If someone asks for a copy of their data, or asks you to delete it, see [When a customer asks for their data](when-a-customer-asks-for-their-data.md).
 
 ## Spot addresses that don't work
 

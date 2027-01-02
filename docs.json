@@ -8,7 +8,8 @@
           "getting-started/what-reavticket-does",
           "getting-started/create-your-workspace",
           "getting-started/invite-your-team",
-          "getting-started/answer-your-first-ticket"
+          "getting-started/answer-your-first-ticket",
+          "getting-started/bring-your-tickets-from-another-system"
         ]
       },
       {
@@ -58,6 +59,7 @@
         "group": "Customers and reports",
         "pages": [
           "customers-and-reports/keep-track-of-your-customers",
+          "customers-and-reports/when-a-customer-asks-for-their-data",
           "customers-and-reports/ask-customers-how-you-did",
           "customers-and-reports/see-how-your-team-is-doing",
           "customers-and-reports/share-passwords-safely",
@@ -91,6 +93,8 @@
           "account-and-billing/manage-your-profile",
           "account-and-billing/sign-in-with-a-code-from-your-phone",
           "account-and-billing/check-the-audit-log",
+          "account-and-billing/export-your-data",
+          "account-and-billing/delete-your-account",
           "account-and-billing/delete-your-workspace"
         ]
       },
