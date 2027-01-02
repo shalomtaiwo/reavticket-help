@@ -66,6 +66,10 @@ Go to **Settings → Agents & Roles** and open the **…** menu beside their nam
 
 You can't remove yourself or the owner.
 
+## Keep accounts safe
+
+You can ask everyone in your workspace to sign in with a code from their phone as well. See [Sign in with a code from your phone](../account-and-billing/sign-in-with-a-code-from-your-phone.md).
+
 ## If you see "Seat limit reached"
 
 Your plan has no room for another agent. Invitations that haven't been accepted count too. Upgrade in **Settings → Billing**.
