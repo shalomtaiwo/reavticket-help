@@ -14,5 +14,7 @@ Customers sign in to your portal with a link we email them.
 ## Someone on your team
 
 - **They forgot their password:** they select **Forgot password?** on the sign-in page, or **Continue with magic link** to sign in without one.
+- **They don't have their phone for the code:** they select **Use a recovery code**. See [If you lose your phone](../account-and-billing/sign-in-with-a-code-from-your-phone.md).
+- **Your workspace asks them to set up two-factor sign-in:** an owner or admin made it a rule. They select **Set it up**, and go on from there.
 - **They don't see your workspace:** they may be using a different email address from the one you invited. Check it in **Settings → Agents & Roles**.
 - **They're still "Pending":** they haven't joined yet. Ask them to open the invitation email and sign up with that same address.

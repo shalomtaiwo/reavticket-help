@@ -16,6 +16,10 @@ In **Settings → Profile**, find **Change password**. Enter your current passwo
 
 If you've forgotten it, sign out and select **Forgot password?** on the sign-in page. You can also sign in without one: select **Continue with magic link** and open the link we email you.
 
+## Sign in with a code too
+
+Turn on **Two-factor sign-in** to ask for a code from your phone as well. See [Sign in with a code from your phone](sign-in-with-a-code-from-your-phone.md).
+
 ## Sign out everywhere else
 
 Lost a laptop, or used a shared computer? Select **Sign out all other sessions**. You stay signed in where you are.
