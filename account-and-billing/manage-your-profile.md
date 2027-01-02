@@ -8,7 +8,7 @@ Change your name, picture and password, and see what ReavTicket tells you about.
 2. Change your name or picture. Customers see your name on your replies. A picture can be up to 5 MB.
 3. Select **Save Changes**.
 
-The email address of your account can't be changed.
+The email address of your account can't be changed. To remove your account, see [Delete your account](delete-your-account.md).
 
 ## Change your password
 
